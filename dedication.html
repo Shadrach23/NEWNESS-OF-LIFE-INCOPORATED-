@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Child Dedication Ceremony at Newness of Life Incorporated - Celebrating God's gift of new life">
+    <title>Child Dedication - Newness of Life Incorporated</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/jpeg" href="logo.jpeg">
+    <link rel="shortcut icon" type="image/jpeg" href="logo.jpeg">
+    <link rel="apple-touch-icon" href="logo.jpeg">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- FontAwesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    
+    <!-- Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'royal-purple': '#4C1D95',
+                        'royal-gold': '#FCD34D'
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        .glass {
+            background: rgba(76, 29, 149, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+        
+        .card-hover {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgba(252, 211, 77, 0.3), 0 10px 10px -5px rgba(252, 211, 77, 0.2);
+        }
+        
+        .btn-hover {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        
+        .btn-hover:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 15px -3px rgba(252, 211, 77, 0.4);
+        }
+        
+        .btn-hover:active {
+            transform: scale(0.98);
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-white antialiased">
+    
+    <!-- Sticky Navbar with Glassmorphism -->
+    <nav class="glass fixed top-0 left-0 right-0 z-50 shadow-2xl border-b border-yellow-400/20">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3">
+                    <a href="index.html" class="flex items-center space-x-3">
+                        <img src="logo.jpeg" alt="Newness of Life Logo" class="h-12 w-12 md:h-14 md:w-14 object-contain rounded-lg">
+                        <span class="text-xl md:text-2xl font-bold text-yellow-400 hover:text-yellow-300 transition-colors">Newness of Life</span>
+                    </a>
+                </div>
+                
+                <!-- Desktop Navigation Links -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html" class="text-white hover:text-yellow-400 transition-colors duration-200">
+                        <i class="fas fa-home mr-1"></i>Home
+                    </a>
+                    <a href="sermons.html" class="text-white hover:text-yellow-400 transition-colors duration-200">
+                        <i class="fas fa-book-bible mr-1"></i>Sermons
+                    </a>
+                    <a href="events.html" class="text-white hover:text-yellow-400 transition-colors duration-200">
+                        <i class="fas fa-calendar-alt mr-1"></i>Events
+                    </a>
+                    <a href="dedication.html" class="text-yellow-400 font-semibold hover:text-yellow-300 transition-colors duration-200">
+                        <i class="fas fa-baby mr-1"></i>Dedication
+                    </a>
+                    <a href="giving.html" class="text-white hover:text-yellow-400 transition-colors duration-200">
+                        <i class="fas fa-hand-holding-heart mr-1"></i>Giving
+                    </a>
+                    <a href="about.html" class="text-white hover:text-yellow-400 transition-colors duration-200">
+                        <i class="fas fa-info-circle mr-1"></i>About
+                    </a>
+                    <a href="contact.html" class="text-white hover:text-yellow-400 transition-colors duration-200">
+                        <i class="fas fa-envelope mr-1"></i>Contact
+                    </a>
+                </div>
+                
+                <!-- Mobile Hamburger Menu Button -->
+                <button id="mobileMenuBtn" class="md:hidden text-yellow-400 focus:outline-none focus:ring-2 focus:ring-yellow-400 rounded-lg p-2" aria-label="Toggle mobile menu">
+                    <i class="fas fa-bars text-2xl" id="menuIcon"></i>
+                </button>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div id="mobileMenu" class="hidden md:hidden pb-6 pt-4 border-t border-yellow-400/20">
+                <div class="flex flex-col space-y-4 mt-4">
+                    <a href="index.html" class="text-white py-2 hover:text-yellow-400 transition-colors">
+                        <i class="fas fa-home mr-2"></i>Home
+                    </a>
+                    <a href="sermons.html" class="text-white py-2 hover:text-yellow-400 transition-colors">
+                        <i class="fas fa-book-bible mr-2"></i>Sermons
+                    </a>
+                    <a href="events.html" class="text-white py-2 hover:text-yellow-400 transition-colors">
+                        <i class="fas fa-calendar-alt mr-2"></i>Events
+                    </a>
+                    <a href="dedication.html" class="text-yellow-400 font-semibold py-2 hover:text-yellow-300 transition-colors">
+                        <i class="fas fa-baby mr-2"></i>Child Dedication
+                    </a>
+                    <a href="giving.html" class="text-white py-2 hover:text-yellow-400 transition-colors">
+                        <i class="fas fa-hand-holding-heart mr-2"></i>Giving
+                    </a>
+                    <a href="about.html" class="text-white py-2 hover:text-yellow-400 transition-colors">
+                        <i class="fas fa-info-circle mr-2"></i>About Us
+                    </a>
+                    <a href="contact.html" class="text-white py-2 hover:text-yellow-400 transition-colors">
+                        <i class="fas fa-envelope mr-2"></i>Contact
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-[70vh] sm:min-h-screen flex items-center justify-center bg-cover bg-center bg-fixed pt-20" style="background-image: url('https://images.unsplash.com/photo-1511895426328-dc8714191300?w=1920&q=80');">
+        <div class="absolute inset-0 bg-gradient-to-b from-purple-900/80 via-purple-900/70 to-purple-900/90"></div>
+        <div class="relative z-10 text-center px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
+            <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold text-yellow-400 mb-6 leading-tight">
+                A New Chapter Begins
+            </h1>
+            <p class="text-xl sm:text-2xl md:text-3xl text-white mb-4 font-light">
+                Our Child Dedication Ceremony
+            </p>
+            <p class="text-lg sm:text-xl text-gray-200 max-w-2xl mx-auto">
+                Celebrating God's Gift of New Life
+            </p>
+        </div>
+    </section>
+
+    <!-- Event Details Section -->
+    <section class="py-12 sm:py-16 bg-gray-900">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-5xl mx-auto">
+                <div class="card-hover bg-purple-900 rounded-xl p-6 sm:p-8 shadow-lg border border-yellow-400/20">
+                    <h2 class="text-3xl sm:text-4xl font-bold text-yellow-400 mb-8 text-center">
+                        <i class="fas fa-calendar-alt mr-2"></i>Event Details
+                    </h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+                        <!-- Date -->
+                        <div class="bg-gray-800 rounded-lg p-6 flex items-start space-x-4">
+                            <div class="text-yellow-400 text-4xl">
+                                <i class="fas fa-calendar-day"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-yellow-400 mb-2">Date</h3>
+                                <p class="text-white text-lg">Saturday, December 14, 2024</p>
+                            </div>
+                        </div>
+
+                        <!-- Time -->
+                        <div class="bg-gray-800 rounded-lg p-6 flex items-start space-x-4">
+                            <div class="text-yellow-400 text-4xl">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-yellow-400 mb-2">Time</h3>
+                                <p class="text-white text-lg">2:00 PM - 4:00 PM</p>
+                            </div>
+                        </div>
+
+                        <!-- Location -->
+                        <div class="bg-gray-800 rounded-lg p-6 flex items-start space-x-4">
+                            <div class="text-yellow-400 text-4xl">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-yellow-400 mb-2">Location</h3>
+                                <p class="text-white text-lg mb-2">Newness of Life Sanctuary</p>
+                                <a href="https://maps.google.com/?q=Tarkwa+Ghana" target="_blank" class="text-yellow-400 hover:text-yellow-300 underline inline-flex items-center">
+                                    <i class="fas fa-external-link-alt mr-2"></i>View on Map
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Hosts/Parents -->
+                        <div class="bg-gray-800 rounded-lg p-6 flex items-start space-x-4">
+                            <div class="text-yellow-400 text-4xl">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-yellow-400 mb-2">Hosts</h3>
+                                <p class="text-white text-lg">The Johnson Family</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- The Significance Section -->
+    <section class="py-12 sm:py-16 bg-purple-900/30">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-3xl sm:text-4xl font-bold text-yellow-400 mb-8 text-center">
+                    <i class="fas fa-heart mr-2"></i>The Significance
+                </h2>
+                <div class="bg-gray-800 rounded-xl p-6 sm:p-8 border border-yellow-400/20">
+                    <p class="text-white text-lg sm:text-xl leading-relaxed text-center mb-6">
+                        Child dedication is a beautiful and meaningful ceremony where parents publicly commit to raising their child in a way that honors God. It is a time of celebration, prayer, and commitment—not just for the parents, but for the entire faith community.
+                    </p>
+                    <p class="text-white text-lg sm:text-xl leading-relaxed text-center mb-6">
+                        We come together to acknowledge that every child is a precious gift from God, and we dedicate ourselves to supporting and nurturing them in their spiritual journey.
+                    </p>
+                    <p class="text-white text-lg sm:text-xl leading-relaxed text-center">
+                        This ceremony represents our collective promise to guide, love, and teach the next generation about the love of Christ and the path of righteousness.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- RSVP/Registration Section -->
+    <section class="py-12 sm:py-16 bg-gray-900">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-2xl mx-auto">
+                <h2 class="text-3xl sm:text-4xl font-bold text-yellow-400 mb-8 text-center">
+                    <i class="fas fa-clipboard-check mr-2"></i>RSVP / Registration
+                </h2>
+                <div class="card-hover bg-purple-900 rounded-xl p-6 sm:p-8 shadow-lg border border-yellow-400/20">
+                    <form id="rsvpForm" action="https://formsubmit.co/shadrachmartinkwofie@gmail.com" method="POST" class="space-y-6">
+                        <div>
+                            <label for="name" class="block text-yellow-400 font-semibold mb-2">
+                                Full Name <span class="text-red-400">*</span>
+                            </label>
+                            <input 
+                                type="text" 
+                                id="name" 
+                                name="name" 
+                                required
+                                class="w-full px-4 py-3 rounded-lg bg-gray-800 text-white border-2 border-yellow-400/50 focus:outline-none focus:border-yellow-400 transition-colors"
+                                placeholder="Enter your full name"
+                            >
+                            <span id="nameError" class="text-red-400 text-sm hidden block mt-1"></span>
+                        </div>
+
+                        <div>
+                            <label for="email" class="block text-yellow-400 font-semibold mb-2">
+                                Email Address <span class="text-red-400">*</span>
+                            </label>
+                            <input 
+                                type="email" 
+                                id="email" 
+                                name="email" 
+                                required
+                                class="w-full px-4 py-3 rounded-lg bg-gray-800 text-white border-2 border-yellow-400/50 focus:outline-none focus:border-yellow-400 transition-colors"
+                                placeholder="Enter your email address"
+                            >
+                            <span id="emailError" class="text-red-400 text-sm hidden block mt-1"></span>
+                        </div>
+
+                        <div>
+                            <label for="phone" class="block text-yellow-400 font-semibold mb-2">
+                                Phone Number <span class="text-red-400">*</span>
+                            </label>
+                            <input 
+                                type="tel" 
+                                id="phone" 
+                                name="phone" 
+                                required
+                                class="w-full px-4 py-3 rounded-lg bg-gray-800 text-white border-2 border-yellow-400/50 focus:outline-none focus:border-yellow-400 transition-colors"
+                                placeholder="Enter your phone number"
+                            >
+                            <span id="phoneError" class="text-red-400 text-sm hidden block mt-1"></span>
+                        </div>
+
+                        <div>
+                            <label for="guestCount" class="block text-yellow-400 font-semibold mb-2">
+                                Number of Guests <span class="text-red-400">*</span>
+                            </label>
+                            <input 
+                                type="number" 
+                                id="guestCount" 
+                                name="guestCount" 
+                                required
+                                min="1"
+                                class="w-full px-4 py-3 rounded-lg bg-gray-800 text-white border-2 border-yellow-400/50 focus:outline-none focus:border-yellow-400 transition-colors"
+                                placeholder="Enter number of guests"
+                            >
+                            <span id="guestCountError" class="text-red-400 text-sm hidden block mt-1"></span>
+                        </div>
+
+                        <div>
+                            <label for="message" class="block text-yellow-400 font-semibold mb-2">
+                                Message (Optional)
+                            </label>
+                            <textarea 
+                                id="message" 
+                                name="message" 
+                                rows="4"
+                                class="w-full px-4 py-3 rounded-lg bg-gray-800 text-white border-2 border-yellow-400/50 focus:outline-none focus:border-yellow-400 transition-colors"
+                                placeholder="Share a message or special note..."
+                            ></textarea>
+                        </div>
+
+                        <button 
+                            type="submit"
+                            class="btn-hover w-full bg-yellow-400 text-purple-900 px-8 py-4 rounded-lg font-bold text-lg hover:bg-yellow-300 transition-colors shadow-lg"
+                        >
+                            <i class="fas fa-paper-plane mr-2"></i>Submit RSVP
+                        </button>
+
+                        <div id="formSuccess" class="hidden bg-green-900 text-green-200 p-4 rounded-lg text-center border border-green-600">
+                            <i class="fas fa-check-circle mr-2"></i>Thank you! Your RSVP has been submitted successfully. We'll contact you soon.
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sharing Section -->
+    <section class="py-12 sm:py-16 bg-purple-900/30">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-2xl mx-auto text-center">
+                <h2 class="text-3xl sm:text-4xl font-bold text-yellow-400 mb-8">
+                    <i class="fas fa-share-alt mr-2"></i>Share This Special Event
+                </h2>
+                <div class="flex flex-wrap justify-center gap-4">
+                    <a href="https://web.facebook.com/p/Newness-Of-Life-Incorporated-100090919691285/?_rdc=1&_rdr#" target="_blank" class="btn-hover bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors">
+                        <i class="fab fa-facebook-f mr-2"></i>Facebook
+                    </a>
+                    <a href="https://x.com/DaxBrhag" target="_blank" class="btn-hover bg-blue-400 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-500 transition-colors">
+                        <i class="fab fa-twitter mr-2"></i>Twitter
+                    </a>
+                    <a href="https://www.instagram.com/newnessoflife_inc/" target="_blank" class="btn-hover bg-pink-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-pink-700 transition-colors">
+                        <i class="fab fa-instagram mr-2"></i>Instagram
+                    </a>
+                    <a href="https://wa.me/?text=" target="_blank" class="btn-hover bg-green-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-green-700 transition-colors">
+                        <i class="fab fa-whatsapp mr-2"></i>WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-purple-900 py-12 sm:py-16 border-t border-yellow-400/20">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10 mb-10">
+                <div>
+                    <h3 class="text-yellow-400 font-bold text-xl mb-4">
+                        <i class="fas fa-church mr-2"></i>About Us
+                    </h3>
+                    <p class="text-gray-300 text-sm leading-relaxed mb-4">
+                        Newness of Life Incorporated is a vibrant church community in Tarkwa, Ghana, dedicated to transforming lives through faith, love, and the power of God's Word.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="https://web.facebook.com/p/Newness-Of-Life-Incorporated-100090919691285/?_rdc=1&_rdr#" target="_blank" class="text-yellow-400 hover:text-yellow-300 transition-colors" aria-label="Facebook">
+                            <i class="fab fa-facebook-f text-xl"></i>
+                        </a>
+                        <a href="https://www.instagram.com/newnessoflife_inc/" target="_blank" class="text-yellow-400 hover:text-yellow-300 transition-colors" aria-label="Instagram">
+                            <i class="fab fa-instagram text-xl"></i>
+                        </a>
+                        <a href="https://www.youtube.com/@NewnessOfLifeIncorporate-tw7im" target="_blank" class="text-yellow-400 hover:text-yellow-300 transition-colors" aria-label="YouTube">
+                            <i class="fab fa-youtube text-xl"></i>
+                        </a>
+                        <a href="https://x.com/DaxBrhag" target="_blank" class="text-yellow-400 hover:text-yellow-300 transition-colors" aria-label="Twitter">
+                            <i class="fab fa-twitter text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-yellow-400 font-bold text-xl mb-4">
+                        <i class="fas fa-link mr-2"></i>Quick Links
+                    </h3>
+                    <ul class="space-y-2">
+                        <li>
+                            <a href="index.html" class="text-gray-300 hover:text-yellow-400 transition-colors text-sm">
+                                <i class="fas fa-chevron-right mr-2 text-yellow-400"></i>Home
+                            </a>
+                        </li>
+                        <li>
+                            <a href="sermons.html" class="text-gray-300 hover:text-yellow-400 transition-colors text-sm">
+                                <i class="fas fa-chevron-right mr-2 text-yellow-400"></i>Sermons
+                            </a>
+                        </li>
+                        <li>
+                            <a href="events.html" class="text-gray-300 hover:text-yellow-400 transition-colors text-sm">
+                                <i class="fas fa-chevron-right mr-2 text-yellow-400"></i>Events
+                            </a>
+                        </li>
+                        <li>
+                            <a href="about.html" class="text-gray-300 hover:text-yellow-400 transition-colors text-sm">
+                                <i class="fas fa-chevron-right mr-2 text-yellow-400"></i>About Us
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-yellow-400 font-bold text-xl mb-4">
+                        <i class="fas fa-hands-praying mr-2"></i>Ministries
+                    </h3>
+                    <ul class="space-y-2">
+                        <li>
+                            <a href="sermons.html" class="text-gray-300 hover:text-yellow-400 transition-colors text-sm">
+                                <i class="fas fa-chevron-right mr-2 text-yellow-400"></i>Sermons & Teaching
+                            </a>
+                        </li>
+                        <li>
+                            <a href="dedication.html" class="text-yellow-400 hover:text-yellow-300 transition-colors text-sm font-semibold">
+                                <i class="fas fa-chevron-right mr-2 text-yellow-400"></i>Child Dedication
+                            </a>
+                        </li>
+                        <li>
+                            <a href="giving.html" class="text-gray-300 hover:text-yellow-400 transition-colors text-sm">
+                                <i class="fas fa-chevron-right mr-2 text-yellow-400"></i>Giving & Tithes
+                            </a>
+                        </li>
+                        <li>
+                            <a href="about.html#youth" class="text-gray-300 hover:text-yellow-400 transition-colors text-sm">
+                                <i class="fas fa-chevron-right mr-2 text-yellow-400"></i>Youth Ministry
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-yellow-400 font-bold text-xl mb-4">
+                        <i class="fas fa-envelope mr-2"></i>Contact Us
+                    </h3>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt text-yellow-400 mr-3 mt-1"></i>
+                            <span class="text-gray-300">Tarkwa, Ghana</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone text-yellow-400 mr-3"></i>
+                            <a href="tel:+233XXXXXXXXX" class="text-gray-300 hover:text-yellow-400 transition-colors">+233 XX XXX XXXX</a>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope text-yellow-400 mr-3"></i>
+                            <a href="mailto:shadrachmartinkwofie@gmail.com" class="text-gray-300 hover:text-yellow-400 transition-colors">shadrachmartinkwofie@gmail.com</a>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-clock text-yellow-400 mr-3"></i>
+                            <span class="text-gray-300">Sunday: 9:00 AM - 12:00 PM</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-yellow-400/20 pt-8 mt-8">
+                <div class="flex flex-col sm:flex-row justify-between items-center gap-4">
+                    <p class="text-gray-300 text-sm text-center sm:text-left">
+                        © 2024 Newness of Life Incorporated. All Rights Reserved.
+                    </p>
+                    <div class="flex space-x-6 text-sm">
+                        <a href="#" class="text-gray-300 hover:text-yellow-400 transition-colors">Privacy Policy</a>
+                        <a href="#" class="text-gray-300 hover:text-yellow-400 transition-colors">Terms of Service</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile Menu Toggle Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+            const menuIcon = document.getElementById('menuIcon');
+            
+            if (mobileMenuBtn && mobileMenu && menuIcon) {
+                mobileMenuBtn.addEventListener('click', function() {
+                    mobileMenu.classList.toggle('hidden');
+                    if (mobileMenu.classList.contains('hidden')) {
+                        menuIcon.classList.remove('fa-times');
+                        menuIcon.classList.add('fa-bars');
+                    } else {
+                        menuIcon.classList.remove('fa-bars');
+                        menuIcon.classList.add('fa-times');
+                    }
+                });
+                
+                const mobileMenuLinks = mobileMenu.querySelectorAll('a');
+                mobileMenuLinks.forEach(link => {
+                    link.addEventListener('click', function() {
+                        mobileMenu.classList.add('hidden');
+                        menuIcon.classList.remove('fa-times');
+                        menuIcon.classList.add('fa-bars');
+                    });
+                });
+                
+                document.addEventListener('click', function(event) {
+                    const isClickInsideNav = event.target.closest('nav');
+                    if (!isClickInsideNav && !mobileMenu.classList.contains('hidden')) {
+                        mobileMenu.classList.add('hidden');
+                        menuIcon.classList.remove('fa-times');
+                        menuIcon.classList.add('fa-bars');
+                    }
+                });
+            }
+            
+            // RSVP Form Validation
+            const rsvpForm = document.getElementById('rsvpForm');
+            if (rsvpForm) {
+                rsvpForm.addEventListener('submit', function(e) {
+                    e.preventDefault(); // Always prevent default first, then validate
+
+                    const nameInput = document.getElementById('name');
+                    const emailInput = document.getElementById('email');
+                    const phoneInput = document.getElementById('phone');
+                    const guestCountInput = document.getElementById('guestCount');
+                    
+                    const nameError = document.getElementById('nameError');
+                    const emailError = document.getElementById('emailError');
+                    const phoneError = document.getElementById('phoneError');
+                    const guestCountError = document.getElementById('guestCountError');
+                    const formSuccess = document.getElementById('formSuccess');
+
+                    let isValid = true;
+                    nameError.classList.add('hidden');
+                    emailError.classList.add('hidden');
+                    phoneError.classList.add('hidden');
+                    guestCountError.classList.add('hidden');
+                    formSuccess.classList.add('hidden');
+
+                    nameInput.classList.remove('border-red-400');
+                    emailInput.classList.remove('border-red-400');
+                    phoneInput.classList.remove('border-red-400');
+                    guestCountInput.classList.remove('border-red-400');
+
+                    if (!nameInput.value.trim()) {
+                        nameError.textContent = 'Name is required';
+                        nameError.classList.remove('hidden');
+                        nameInput.classList.add('border-red-400');
+                        isValid = false;
+                    } else if (nameInput.value.trim().length < 2) {
+                        nameError.textContent = 'Name must be at least 2 characters';
+                        nameError.classList.remove('hidden');
+                        nameInput.classList.add('border-red-400');
+                        isValid = false;
+                    }
+
+                    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                    if (!emailInput.value.trim()) {
+                        emailError.textContent = 'Email is required';
+                        emailError.classList.remove('hidden');
+                        emailInput.classList.add('border-red-400');
+                        isValid = false;
+                    } else if (!emailPattern.test(emailInput.value.trim())) {
+                        emailError.textContent = 'Please enter a valid email address';
+                        emailError.classList.remove('hidden');
+                        emailInput.classList.add('border-red-400');
+                        isValid = false;
+                    }
+
+                    if (!phoneInput.value.trim()) {
+                        phoneError.textContent = 'Phone number is required';
+                        phoneError.classList.remove('hidden');
+                        phoneInput.classList.add('border-red-400');
+                        isValid = false;
+                    }
+
+                    const guestCount = parseInt(guestCountInput.value);
+                    if (!guestCountInput.value.trim()) {
+                        guestCountError.textContent = 'Number of guests is required';
+                        guestCountError.classList.remove('hidden');
+                        guestCountInput.classList.add('border-red-400');
+                        isValid = false;
+                    } else if (isNaN(guestCount) || guestCount < 1) {
+                        guestCountError.textContent = 'Please enter a valid number (at least 1)';
+                        guestCountError.classList.remove('hidden');
+                        guestCountInput.classList.add('border-red-400');
+                        isValid = false;
+                    }
+
+                    if (isValid) {
+                        // Form will submit automatically to FormSubmit
+                        // Add hidden fields for better email formatting
+                        const hiddenSubject = document.createElement('input');
+                        hiddenSubject.type = 'hidden';
+                        hiddenSubject.name = '_subject';
+                        hiddenSubject.value = 'RSVP: Child Dedication Ceremony - December 14, 2024';
+                        rsvpForm.appendChild(hiddenSubject);
+                        
+                        const hiddenReplyTo = document.createElement('input');
+                        hiddenReplyTo.type = 'hidden';
+                        hiddenReplyTo.name = '_replyto';
+                        hiddenReplyTo.value = emailInput.value.trim();
+                        rsvpForm.appendChild(hiddenReplyTo);
+                        
+                        const hiddenNext = document.createElement('input');
+                        hiddenNext.type = 'hidden';
+                        hiddenNext.name = '_next';
+                        hiddenNext.value = window.location.href + '?success=true';
+                        rsvpForm.appendChild(hiddenNext);
+                        
+                        // Show success message
+                        formSuccess.classList.remove('hidden');
+                        formSuccess.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                        
+                        // Submit form to FormSubmit service
+                        rsvpForm.submit();
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "name": "newness-of-life-website",
+  "version": "1.0.0",
+  "description": "Website for Newness of Life Incorporated",
+  "scripts": {
+    "dev": "npx http-server -p 8000 -o",
+    "start": "npx http-server -p 8000 -o"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}
+

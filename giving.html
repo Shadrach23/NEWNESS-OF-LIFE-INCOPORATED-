@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Give and support Newness of Life Incorporated through tithes, offerings, and donations">
+    <title>Giving & Donations - Newness of Life Incorporated</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/jpeg" href="logo.jpeg">
+    <link rel="shortcut icon" type="image/jpeg" href="logo.jpeg">
+    <link rel="apple-touch-icon" href="logo.jpeg">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- FontAwesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    
+    <!-- Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'royal-purple': '#4C1D95',
+                        'royal-gold': '#FCD34D'
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        .glass {
+            background: rgba(76, 29, 149, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+        
+        .card-hover {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgba(252, 211, 77, 0.3), 0 10px 10px -5px rgba(252, 211, 77, 0.2);
+        }
+        
+        .btn-hover {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        
+        .btn-hover:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 15px -3px rgba(252, 211, 77, 0.4);
+        }
+        
+        .btn-hover:active {
+            transform: scale(0.98);
+        }
+        
+        .copy-btn {
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .copy-btn:hover {
+            transform: scale(1.1);
+        }
+        
+        .copy-btn.copied {
+            background-color: #10b981;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-white antialiased">
+    
+    <!-- Sticky Navbar with Glassmorphism -->
+    <nav class="glass fixed top-0 left-0 right-0 z-50 shadow-2xl border-b border-yellow-400/20">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3">
+                    <a href="index.html" class="flex items-center space-x-3">
+                        <img src="logo.jpeg" alt="Newness of Life Logo" class="h-12 w-12 md:h-14 md:w-14 object-contain rounded-lg">
+                        <span class="text-xl md:text-2xl font-bold text-yellow-400 hover:text-yellow-300 transition-colors">Newness of Life</span>
+                    </a>
+                </div>
+                
+                <!-- Desktop Navigation Links -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html" class="text-white hover:text-yellow-400 transition-colors duration-200">
+                        <i class="fas fa-home mr-1"></i>Home
+                    </a>
+                    <a href="sermons.html" class="text-white hover:text-yellow-400 transition-colors duration-200">
+                        <i class="fas fa-book-bible mr-1"></i>Sermons
+                    </a>
+                    <a href="events.html" class="text-white hover:text-yellow-400 transition-colors duration-200">
+                        <i class="fas fa-calendar-alt mr-1"></i>Events
+                    </a>
+                    <a href="dedication.html" class="text-white hover:text-yellow-400 transition-colors duration-200">
+                        <i class="fas fa-baby mr-1"></i>Dedication
+                    </a>
+                    <a href="giving.html" class="text-yellow-400 font-semibold hover:text-yellow-300 transition-colors duration-200">
+                        <i class="fas fa-hand-holding-heart mr-1"></i>Giving
+                    </a>
+                    <a href="about.html" class="text-white hover:text-yellow-400 transition-colors duration-200">
+                        <i class="fas fa-info-circle mr-1"></i>About
+                    </a>
+                    <a href="contact.html" class="text-white hover:text-yellow-400 transition-colors duration-200">
+                        <i class="fas fa-envelope mr-1"></i>Contact
+                    </a>
+                </div>
+                
+                <!-- Mobile Hamburger Menu Button -->
+                <button id="mobileMenuBtn" class="md:hidden text-yellow-400 focus:outline-none focus:ring-2 focus:ring-yellow-400 rounded-lg p-2" aria-label="Toggle mobile menu">
+                    <i class="fas fa-bars text-2xl" id="menuIcon"></i>
+                </button>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div id="mobileMenu" class="hidden md:hidden pb-6 pt-4 border-t border-yellow-400/20">
+                <div class="flex flex-col space-y-4 mt-4">
+                    <a href="index.html" class="text-white py-2 hover:text-yellow-400 transition-colors">
+                        <i class="fas fa-home mr-2"></i>Home
+                    </a>
+                    <a href="sermons.html" class="text-white py-2 hover:text-yellow-400 transition-colors">
+                        <i class="fas fa-book-bible mr-2"></i>Sermons
+                    </a>
+                    <a href="events.html" class="text-white py-2 hover:text-yellow-400 transition-colors">
+                        <i class="fas fa-calendar-alt mr-2"></i>Events
+                    </a>
+                    <a href="dedication.html" class="text-white py-2 hover:text-yellow-400 transition-colors">
+                        <i class="fas fa-baby mr-2"></i>Child Dedication
+                    </a>
+                    <a href="giving.html" class="text-yellow-400 font-semibold py-2 hover:text-yellow-300 transition-colors">
+                        <i class="fas fa-hand-holding-heart mr-2"></i>Giving
+                    </a>
+                    <a href="about.html" class="text-white py-2 hover:text-yellow-400 transition-colors">
+                        <i class="fas fa-info-circle mr-2"></i>About Us
+                    </a>
+                    <a href="contact.html" class="text-white py-2 hover:text-yellow-400 transition-colors">
+                        <i class="fas fa-envelope mr-2"></i>Contact
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-[60vh] sm:min-h-[70vh] flex items-center justify-center bg-cover bg-center bg-fixed pt-20" style="background-image: url('https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=1920&q=80');">
+        <div class="absolute inset-0 bg-gradient-to-b from-purple-900/80 via-purple-900/70 to-purple-900/90"></div>
+        <div class="relative z-10 text-center px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
+            <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold text-yellow-400 mb-6 leading-tight">
+                Giving & Donations
+            </h1>
+            <p class="text-lg sm:text-xl md:text-2xl text-white mb-4 font-light">
+                Your generous giving helps us spread the message of hope
+            </p>
+            <p class="text-base sm:text-lg text-gray-200 max-w-2xl mx-auto">
+                Partner with us in transforming lives in our community and beyond through your tithes, offerings, and donations
+            </p>
+        </div>
+    </section>
+
+    <!-- Trust Message -->
+    <section class="py-12 sm:py-16 bg-gray-900">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-4xl mx-auto text-center">
+                <h2 class="text-3xl sm:text-4xl font-bold text-yellow-400 mb-6">
+                    <i class="fas fa-shield-alt mr-2"></i>Your Trust, Our Commitment
+                </h2>
+                <p class="text-white text-lg sm:text-xl leading-relaxed mb-8">
+                    At Newness of Life Incorporated, we are committed to transparency and accountability in all our financial operations. Every contribution you make goes directly toward supporting our ministry, community outreach programs, and the work of spreading God's word. We are grateful for your partnership in this mission.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mobile Money Payment Methods -->
+    <section class="py-12 sm:py-16 bg-purple-900/30">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold text-yellow-400 mb-8 sm:mb-12 text-center">
+                <i class="fas fa-mobile-alt mr-2"></i>Mobile Money Payment
+            </h2>
+            
+            <!-- Mobile Money Grid: 1 column on mobile, 3 columns on desktop -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 max-w-6xl mx-auto">
+                
+                <!-- MTN Mobile Money -->
+                <div class="card-hover bg-gray-800 rounded-xl p-6 sm:p-8 shadow-lg border border-yellow-400/20">
+                    <div class="text-center mb-6">
+                        <div class="bg-yellow-400 rounded-full w-20 h-20 flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-mobile-alt text-purple-900 text-4xl"></i>
+                        </div>
+                        <h3 class="text-2xl sm:text-3xl font-bold text-yellow-400 mb-2">MTN Mobile Money</h3>
+                        <p class="text-gray-400 text-sm">MoMo</p>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="bg-purple-900/50 rounded-lg p-4">
+                            <p class="text-gray-300 text-sm mb-2">Account Name:</p>
+                            <p class="text-white font-semibold text-lg">Newness of Life Inc.</p>
+                        </div>
+                        <div class="bg-purple-900/50 rounded-lg p-4">
+                            <p class="text-gray-300 text-sm mb-2">Phone Number:</p>
+                            <div class="flex items-center justify-between">
+                                <p class="text-white font-bold text-xl" id="mtnNumber">0244 123 4567</p>
+                                <button onclick="copyToClipboard('02441234567', 'mtnNumber', this)" class="copy-btn bg-yellow-400 text-purple-900 px-3 py-2 rounded-lg text-sm font-semibold hover:bg-yellow-300 transition-colors">
+                                    <i class="fas fa-copy"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <a href="tel:*170#02441234567" class="btn-hover block w-full bg-yellow-400 text-purple-900 px-6 py-4 rounded-lg font-bold text-center hover:bg-yellow-300 transition-colors">
+                            <i class="fas fa-phone mr-2"></i>Pay via MTN MoMo
+                        </a>
+                        <a href="https://www.mtn.com.gh/personal/mobile-money" target="_blank" class="block text-center text-yellow-400 hover:text-yellow-300 text-sm transition-colors">
+                            Learn more about MTN MoMo →
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Vodafone Cash -->
+                <div class="card-hover bg-gray-800 rounded-xl p-6 sm:p-8 shadow-lg border border-yellow-400/20">
+                    <div class="text-center mb-6">
+                        <div class="bg-red-600 rounded-full w-20 h-20 flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-mobile-alt text-white text-4xl"></i>
+                        </div>
+                        <h3 class="text-2xl sm:text-3xl font-bold text-yellow-400 mb-2">Vodafone Cash</h3>
+                        <p class="text-gray-400 text-sm">Vodafone</p>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="bg-purple-900/50 rounded-lg p-4">
+                            <p class="text-gray-300 text-sm mb-2">Account Name:</p>
+                            <p class="text-white font-semibold text-lg">Newness of Life Inc.</p>
+                        </div>
+                        <div class="bg-purple-900/50 rounded-lg p-4">
+                            <p class="text-gray-300 text-sm mb-2">Phone Number:</p>
+                            <div class="flex items-center justify-between">
+                                <p class="text-white font-bold text-xl" id="vodafoneNumber">0205 123 4567</p>
+                                <button onclick="copyToClipboard('02051234567', 'vodafoneNumber', this)" class="copy-btn bg-yellow-400 text-purple-900 px-3 py-2 rounded-lg text-sm font-semibold hover:bg-yellow-300 transition-colors">
+                                    <i class="fas fa-copy"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <a href="tel:*110#02051234567" class="btn-hover block w-full bg-red-600 text-white px-6 py-4 rounded-lg font-bold text-center hover:bg-red-700 transition-colors">
+                            <i class="fas fa-phone mr-2"></i>Pay via Vodafone Cash
+                        </a>
+                        <a href="https://www.vodafone.com.gh/vodafone-cash" target="_blank" class="block text-center text-yellow-400 hover:text-yellow-300 text-sm transition-colors">
+                            Learn more about Vodafone Cash →
+                        </a>
+                    </div>
+                </div>
+
+                <!-- AirtelTigo Money -->
+                <div class="card-hover bg-gray-800 rounded-xl p-6 sm:p-8 shadow-lg border border-yellow-400/20">
+                    <div class="text-center mb-6">
+                        <div class="bg-blue-600 rounded-full w-20 h-20 flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-mobile-alt text-white text-4xl"></i>
+                        </div>
+                        <h3 class="text-2xl sm:text-3xl font-bold text-yellow-400 mb-2">AirtelTigo Money</h3>
+                        <p class="text-gray-400 text-sm">AirtelTigo</p>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="bg-purple-900/50 rounded-lg p-4">
+                            <p class="text-gray-300 text-sm mb-2">Account Name:</p>
+                            <p class="text-white font-semibold text-lg">Newness of Life Inc.</p>
+                        </div>
+                        <div class="bg-purple-900/50 rounded-lg p-4">
+                            <p class="text-gray-300 text-sm mb-2">Phone Number:</p>
+                            <div class="flex items-center justify-between">
+                                <p class="text-white font-bold text-xl" id="airteltigoNumber">0274 123 4567</p>
+                                <button onclick="copyToClipboard('02741234567', 'airteltigoNumber', this)" class="copy-btn bg-yellow-400 text-purple-900 px-3 py-2 rounded-lg text-sm font-semibold hover:bg-yellow-300 transition-colors">
+                                    <i class="fas fa-copy"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <a href="tel:*110#02741234567" class="btn-hover block w-full bg-blue-600 text-white px-6 py-4 rounded-lg font-bold text-center hover:bg-blue-700 transition-colors">
+                            <i class="fas fa-phone mr-2"></i>Pay via AirtelTigo Money
+                        </a>
+                        <a href="https://www.airteltigo.com.gh/airteltigo-money" target="_blank" class="block text-center text-yellow-400 hover:text-yellow-300 text-sm transition-colors">
+                            Learn more about AirtelTigo Money →
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bank Transfer Section -->
+    <section class="py-12 sm:py-16 bg-gray-900">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-3xl sm:text-4xl font-bold text-yellow-400 mb-8 text-center">
+                    <i class="fas fa-university mr-2"></i>Bank Transfer
+                </h2>
+                <div class="card-hover bg-purple-900 rounded-xl p-6 sm:p-8 shadow-lg border border-yellow-400/20">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="bg-gray-800 rounded-lg p-6">
+                            <h3 class="text-xl font-bold text-yellow-400 mb-4">Account Details</h3>
+                            <div class="space-y-3">
+                                <div>
+                                    <p class="text-gray-400 text-sm">Account Name</p>
+                                    <p class="text-white font-semibold">Newness of Life Incorporated</p>
+                                </div>
+                                <div>
+                                    <p class="text-gray-400 text-sm">Account Number</p>
+                                    <div class="flex items-center justify-between">
+                                        <p class="text-white font-bold text-lg" id="accountNumber">1234567890</p>
+                                        <button onclick="copyToClipboard('1234567890', 'accountNumber', this)" class="copy-btn bg-yellow-400 text-purple-900 px-3 py-2 rounded-lg text-sm font-semibold hover:bg-yellow-300 transition-colors">
+                                            <i class="fas fa-copy"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div>
+                                    <p class="text-gray-400 text-sm">Bank Name</p>
+                                    <p class="text-white font-semibold">Ghana Commercial Bank</p>
+                                </div>
+                                <div>
+                                    <p class="text-gray-400 text-sm">Branch</p>
+                                    <p class="text-white font-semibold">Tarkwa Branch</p>
+                                </div>
+                                <div>
+                                    <p class="text-gray-400 text-sm">SWIFT Code</p>
+                                    <div class="flex items-center justify-between">
+                                        <p class="text-white font-bold" id="swiftCode">GCBLGHAC</p>
+                                        <button onclick="copyToClipboard('GCBLGHAC', 'swiftCode', this)" class="copy-btn bg-yellow-400 text-purple-900 px-3 py-2 rounded-lg text-sm font-semibold hover:bg-yellow-300 transition-colors">
+                                            <i class="fas fa-copy"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-gray-800 rounded-lg p-6">
+                            <h3 class="text-xl font-bold text-yellow-400 mb-4">Instructions</h3>
+                            <ol class="space-y-3 text-gray-300 text-sm list-decimal list-inside">
+                                <li>Use the account details provided</li>
+                                <li>Include your name in the reference/description</li>
+                                <li>Keep your transaction receipt</li>
+                                <li>Send us a confirmation via email or WhatsApp</li>
+                                <li>Allow 1-2 business days for processing</li>
+                            </ol>
+                            <div class="mt-6 pt-6 border-t border-yellow-400/20">
+                                <a href="mailto:shadrachmartinkwofie@gmail.com?subject=Bank Transfer Confirmation" class="btn-hover inline-block w-full bg-yellow-400 text-purple-900 px-6 py-3 rounded-lg font-bold text-center hover:bg-yellow-300 transition-colors">
+                                    <i class="fas fa-envelope mr-2"></i>Send Confirmation
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tithing Explanation -->
+    <section class="py-12 sm:py-16 bg-purple-900/30">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-3xl sm:text-4xl font-bold text-yellow-400 mb-8 text-center">
+                    <i class="fas fa-book-bible mr-2"></i>Understanding Tithing
+                </h2>
+                <div class="bg-gray-800 rounded-xl p-6 sm:p-8 border border-yellow-400/20">
+                    <p class="text-white text-lg sm:text-xl leading-relaxed mb-6">
+                        Tithing is a biblical principle of giving 10% of one's income to support the work of God's kingdom. It is an act of faith, obedience, and worship that acknowledges God as the source of all our blessings.
+                    </p>
+                    <p class="text-white text-lg sm:text-xl leading-relaxed mb-6">
+                        The practice of tithing dates back to the Old Testament, where God's people were instructed to bring the first fruits of their harvest to the temple. Today, tithing continues to be a way for believers to honor God with their finances and support the ministry's mission.
+                    </p>
+                    <p class="text-white text-lg sm:text-xl leading-relaxed">
+                        While tithing is a biblical standard, we also welcome offerings—gifts given above and beyond the tithe. Both tithes and offerings are received with gratitude and used to advance God's work in our community and around the world.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Other Ways to Give -->
+    <section class="py-12 sm:py-16 bg-gray-900">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl sm:text-4xl font-bold text-yellow-400 mb-8 sm:mb-12 text-center">
+                Other Ways to Give
+            </h2>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8 max-w-5xl mx-auto">
+                <div class="card-hover bg-purple-900 rounded-xl p-6 text-center border border-yellow-400/20">
+                    <div class="text-yellow-400 text-5xl mb-4">
+                        <i class="fas fa-credit-card"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-yellow-400 mb-2">Credit/Debit Card</h3>
+                    <p class="text-gray-300 text-sm mb-4">Secure online payment coming soon</p>
+                    <button class="bg-gray-800 text-gray-400 px-4 py-2 rounded-lg text-sm font-semibold cursor-not-allowed" disabled>
+                        Coming Soon
+                    </button>
+                </div>
+                <div class="card-hover bg-purple-900 rounded-xl p-6 text-center border border-yellow-400/20">
+                    <div class="text-yellow-400 text-5xl mb-4">
+                        <i class="fas fa-church"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-yellow-400 mb-2">In-Person</h3>
+                    <p class="text-gray-300 text-sm mb-4">Give during our Sunday service</p>
+                    <a href="events.html" class="btn-hover inline-block bg-yellow-400 text-purple-900 px-4 py-2 rounded-lg text-sm font-semibold hover:bg-yellow-300 transition-colors">
+                        Service Times
+                    </a>
+                </div>
+                <div class="card-hover bg-purple-900 rounded-xl p-6 text-center border border-yellow-400/20">
+                    <div class="text-yellow-400 text-5xl mb-4">
+                        <i class="fas fa-box"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-yellow-400 mb-2">In-Kind Donations</h3>
+                    <p class="text-gray-300 text-sm mb-4">Contact us for details</p>
+                    <a href="contact.html" class="btn-hover inline-block bg-yellow-400 text-purple-900 px-4 py-2 rounded-lg text-sm font-semibold hover:bg-yellow-300 transition-colors">
+                        Contact Us
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-purple-900 py-12 sm:py-16 border-t border-yellow-400/20">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10 mb-10">
+                <div>
+                    <h3 class="text-yellow-400 font-bold text-xl mb-4">
+                        <i class="fas fa-church mr-2"></i>About Us
+                    </h3>
+                    <p class="text-gray-300 text-sm leading-relaxed mb-4">
+                        Newness of Life Incorporated is a vibrant church community in Tarkwa, Ghana, dedicated to transforming lives through faith, love, and the power of God's Word.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="https://web.facebook.com/p/Newness-Of-Life-Incorporated-100090919691285/?_rdc=1&_rdr#" target="_blank" class="text-yellow-400 hover:text-yellow-300 transition-colors" aria-label="Facebook">
+                            <i class="fab fa-facebook-f text-xl"></i>
+                        </a>
+                        <a href="https://www.instagram.com/newnessoflife_inc/" target="_blank" class="text-yellow-400 hover:text-yellow-300 transition-colors" aria-label="Instagram">
+                            <i class="fab fa-instagram text-xl"></i>
+                        </a>
+                        <a href="https://www.youtube.com/@NewnessOfLifeIncorporate-tw7im" target="_blank" class="text-yellow-400 hover:text-yellow-300 transition-colors" aria-label="YouTube">
+                            <i class="fab fa-youtube text-xl"></i>
+                        </a>
+                        <a href="https://x.com/DaxBrhag" target="_blank" class="text-yellow-400 hover:text-yellow-300 transition-colors" aria-label="Twitter">
+                            <i class="fab fa-twitter text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-yellow-400 font-bold text-xl mb-4">
+                        <i class="fas fa-link mr-2"></i>Quick Links
+                    </h3>
+                    <ul class="space-y-2">
+                        <li>
+                            <a href="index.html" class="text-gray-300 hover:text-yellow-400 transition-colors text-sm">
+                                <i class="fas fa-chevron-right mr-2 text-yellow-400"></i>Home
+                            </a>
+                        </li>
+                        <li>
+                            <a href="sermons.html" class="text-gray-300 hover:text-yellow-400 transition-colors text-sm">
+                                <i class="fas fa-chevron-right mr-2 text-yellow-400"></i>Sermons
+                            </a>
+                        </li>
+                        <li>
+                            <a href="events.html" class="text-gray-300 hover:text-yellow-400 transition-colors text-sm">
+                                <i class="fas fa-chevron-right mr-2 text-yellow-400"></i>Events
+                            </a>
+                        </li>
+                        <li>
+                            <a href="about.html" class="text-gray-300 hover:text-yellow-400 transition-colors text-sm">
+                                <i class="fas fa-chevron-right mr-2 text-yellow-400"></i>About Us
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-yellow-400 font-bold text-xl mb-4">
+                        <i class="fas fa-hands-praying mr-2"></i>Ministries
+                    </h3>
+                    <ul class="space-y-2">
+                        <li>
+                            <a href="sermons.html" class="text-gray-300 hover:text-yellow-400 transition-colors text-sm">
+                                <i class="fas fa-chevron-right mr-2 text-yellow-400"></i>Sermons & Teaching
+                            </a>
+                        </li>
+                        <li>
+                            <a href="dedication.html" class="text-gray-300 hover:text-yellow-400 transition-colors text-sm">
+                                <i class="fas fa-chevron-right mr-2 text-yellow-400"></i>Child Dedication
+                            </a>
+                        </li>
+                        <li>
+                            <a href="giving.html" class="text-yellow-400 hover:text-yellow-300 transition-colors text-sm font-semibold">
+                                <i class="fas fa-chevron-right mr-2 text-yellow-400"></i>Giving & Tithes
+                            </a>
+                        </li>
+                        <li>
+                            <a href="about.html#youth" class="text-gray-300 hover:text-yellow-400 transition-colors text-sm">
+                                <i class="fas fa-chevron-right mr-2 text-yellow-400"></i>Youth Ministry
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-yellow-400 font-bold text-xl mb-4">
+                        <i class="fas fa-envelope mr-2"></i>Contact Us
+                    </h3>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt text-yellow-400 mr-3 mt-1"></i>
+                            <span class="text-gray-300">Tarkwa, Ghana</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone text-yellow-400 mr-3"></i>
+                            <a href="tel:+233XXXXXXXXX" class="text-gray-300 hover:text-yellow-400 transition-colors">+233 XX XXX XXXX</a>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope text-yellow-400 mr-3"></i>
+                            <a href="mailto:shadrachmartinkwofie@gmail.com" class="text-gray-300 hover:text-yellow-400 transition-colors">shadrachmartinkwofie@gmail.com</a>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-clock text-yellow-400 mr-3"></i>
+                            <span class="text-gray-300">Sunday: 9:00 AM - 12:00 PM</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-yellow-400/20 pt-8 mt-8">
+                <div class="flex flex-col sm:flex-row justify-between items-center gap-4">
+                    <p class="text-gray-300 text-sm text-center sm:text-left">
+                        © 2024 Newness of Life Incorporated. All Rights Reserved.
+                    </p>
+                    <div class="flex space-x-6 text-sm">
+                        <a href="#" class="text-gray-300 hover:text-yellow-400 transition-colors">Privacy Policy</a>
+                        <a href="#" class="text-gray-300 hover:text-yellow-400 transition-colors">Terms of Service</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile Menu Toggle Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+            const menuIcon = document.getElementById('menuIcon');
+            
+            if (mobileMenuBtn && mobileMenu && menuIcon) {
+                mobileMenuBtn.addEventListener('click', function() {
+                    mobileMenu.classList.toggle('hidden');
+                    if (mobileMenu.classList.contains('hidden')) {
+                        menuIcon.classList.remove('fa-times');
+                        menuIcon.classList.add('fa-bars');
+                    } else {
+                        menuIcon.classList.remove('fa-bars');
+                        menuIcon.classList.add('fa-times');
+                    }
+                });
+                
+                const mobileMenuLinks = mobileMenu.querySelectorAll('a');
+                mobileMenuLinks.forEach(link => {
+                    link.addEventListener('click', function() {
+                        mobileMenu.classList.add('hidden');
+                        menuIcon.classList.remove('fa-times');
+                        menuIcon.classList.add('fa-bars');
+                    });
+                });
+                
+                document.addEventListener('click', function(event) {
+                    const isClickInsideNav = event.target.closest('nav');
+                    if (!isClickInsideNav && !mobileMenu.classList.contains('hidden')) {
+                        mobileMenu.classList.add('hidden');
+                        menuIcon.classList.remove('fa-times');
+                        menuIcon.classList.add('fa-bars');
+                    }
+                });
+            }
+        });
+        
+        // Copy to Clipboard Function
+        function copyToClipboard(text, elementId, button) {
+            // Remove spaces from phone numbers for copying
+            const cleanText = text.replace(/\s/g, '');
+            
+            navigator.clipboard.writeText(cleanText).then(function() {
+                // Show success feedback
+                const originalHTML = button.innerHTML;
+                button.innerHTML = '<i class="fas fa-check"></i>';
+                button.classList.add('copied');
+                
+                // Show toast notification
+                showToast('Copied to clipboard!');
+                
+                setTimeout(function() {
+                    button.innerHTML = originalHTML;
+                    button.classList.remove('copied');
+                }, 2000);
+            }).catch(function(err) {
+                console.error('Failed to copy:', err);
+                showToast('Failed to copy. Please try again.');
+            });
+        }
+        
+        // Toast Notification Function
+        function showToast(message) {
+            const toast = document.createElement('div');
+            toast.className = 'fixed bottom-4 right-4 bg-green-600 text-white px-6 py-3 rounded-lg shadow-lg z-50 flex items-center space-x-2';
+            toast.innerHTML = `<i class="fas fa-check-circle"></i><span>${message}</span>`;
+            document.body.appendChild(toast);
+            
+            setTimeout(function() {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.3s';
+                setTimeout(function() {
+                    document.body.removeChild(toast);
+                }, 300);
+            }, 2000);
+        }
+    </script>
+</body>
+</html>

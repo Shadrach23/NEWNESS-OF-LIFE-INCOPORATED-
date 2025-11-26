@@ -1,0 +1,52 @@
+/* Custom Color Definitions for Newness of Life Brand */
+
+/* Primary Gold Color - #FFD700 */
+:root {
+    --gold-primary: #FFD700;
+    --gold-light: #FFE44D;
+    --gold-dark: #CCAA00;
+}
+
+/* Secondary Purple/Magenta Color - #6A00A8 */
+:root {
+    --purple-primary: #6A00A8;
+    --purple-light: #8B2FC9;
+    --purple-dark: #4A0073;
+}
+
+/* Custom utility classes if needed beyond Tailwind */
+.text-gold {
+    color: var(--gold-primary);
+}
+
+.bg-gold {
+    background-color: var(--gold-primary);
+}
+
+.text-purple-brand {
+    color: var(--purple-primary);
+}
+
+.bg-purple-brand {
+    background-color: var(--purple-primary);
+}
+
+/* Smooth scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Custom focus styles for accessibility */
+*:focus {
+    outline: 2px solid var(--gold-primary);
+    outline-offset: 2px;
+}
+
+/* Form input focus enhancement */
+input:focus,
+textarea:focus,
+select:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.3);
+}
+
